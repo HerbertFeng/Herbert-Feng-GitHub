@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evergreen Night</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Interactive 3D Christmas tree"></canvas>
+
+    <header class="brand glass">
+      <h1>Evergreen Night</h1>
+      <p>An interactive winter tree</p>
+    </header>
+
+    <aside id="panel" class="panel glass">
+      <button class="panel-toggle" id="panel-toggle" aria-expanded="true" aria-controls="panel-body">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>
+        <span>Controls</span>
+        <svg viewBox="0 0 24 24" class="chev" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+
+      <div class="panel-body" id="panel-body">
+        <section>
+          <h2>Fairy lights</h2>
+          <div class="seg seg-2x2" data-group="lights" role="radiogroup" aria-label="Fairy light mode">
+            <button data-value="warm" class="active" role="radio" aria-checked="true">Warm White</button>
+            <button data-value="multi" role="radio" aria-checked="false">Multicolor</button>
+            <button data-value="twinkle" role="radio" aria-checked="false">Twinkle Pulse</button>
+            <button data-value="off" role="radio" aria-checked="false">Off</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Snowfall</h2>
+          <div class="seg seg-3" data-group="snow" role="radiogroup" aria-label="Snow intensity">
+            <button data-value="none" role="radio" aria-checked="false">None</button>
+            <button data-value="light" class="active" role="radio" aria-checked="true">Light Flurry</button>
+            <button data-value="blizzard" role="radio" aria-checked="false">Blizzard</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Ornament theme</h2>
+          <button class="theme-btn" id="theme-btn" title="Cycle ornament theme">
+            <span class="swatches" id="theme-swatches"></span>
+            <span class="theme-name" id="theme-name">Classic Red &amp; Gold</span>
+            <svg viewBox="0 0 24 24" class="icon cycle" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 4v5h-5" /></svg>
+          </button>
+        </section>
+
+        <section class="toggles">
+          <label class="switch">
+            <input type="checkbox" id="auto-rotate" />
+            <span class="track"><span class="thumb"></span></span>
+            <span class="label">Auto-rotate</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="sound" />
+            <span class="track"><span class="thumb"></span></span>
+            <span class="label">Sound</span>
+          </label>
+        </section>
+
+        <button class="shake-btn" id="shake-btn">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3l5 7h-3l4 6h-4l3 5H7l3-5H6l4-6H7z" /></svg>
+          Shake the tree
+        </button>
+      </div>
+    </aside>
+
+    <div class="hint glass" id="hint">
+      <span>Drag to orbit</span><i></i><span>Scroll to zoom</span><i></i><span>Right-drag to pan</span><i></i><span>Click ornaments &amp; gifts</span>
+    </div>
+
+    <div class="card-backdrop" id="card-backdrop" hidden>
+      <div class="card" role="dialog" aria-modal="true" aria-labelledby="card-title">
+        <div class="card-band"></div>
+        <svg class="card-flake" viewBox="0 0 64 64" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none">
+            <path d="M32 6v52M9.5 19l45 26M9.5 45l45-26" />
+            <path d="M26 10l6 6 6-6M26 54l6-6 6 6M10 26l8 2-2 8M54 38l-8-2 2-8M10 38l8-2-2-8M54 26l-8 2 2 8" />
+          </g>
+        </svg>
+        <p class="card-kicker" id="card-kicker">A gift for you</p>
+        <h3 id="card-title">Merry Christmas</h3>
+        <p class="card-msg" id="card-msg"></p>
+        <p class="card-from" id="card-from"></p>
+        <button class="card-close" id="card-close">Close</button>
+      </div>
+    </div>
+
+    <div class="loader" id="loader"><span>Trimming the tree…</span></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
